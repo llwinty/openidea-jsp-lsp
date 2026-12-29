@@ -6,6 +6,22 @@
 
 [English README](README.en.md) · 给别人使用请看 [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)：推荐用 OpenIDEA **Settings › Languages & Frameworks › Language Servers → Add Language Server…**，只需填 command / languages / root markers，不需要改配置文件。
 
+## 维护状态
+
+- **致谢上游**：本项目最初来自 [Johnny5826/openidea-jsp-lsp](https://github.com/Johnny5826/openidea-jsp-lsp)（作者 Johnny5826），感谢上游的初始实现与设计。
+- **上游停滞**：上游自 v0.3.0（2026-12）之后没有新提交；社区提交的 [PR #1](https://github.com/Johnny5826/openidea-jsp-lsp/pull/1)（classpath 字节码索引、`<%! %>` 声明块修复、通用 classpath / Maven 仓库发现等）长期未获回复。
+- **独立维护**：自 v0.4.0 起，本仓库 [llwinty/openidea-jsp-lsp](https://github.com/llwinty/openidea-jsp-lsp) 作为独立项目继续维护，不再跟随上游（GitHub 上的 fork 标记仅表示来源）。安装、[Release](https://github.com/llwinty/openidea-jsp-lsp/releases)、Issue 均以本仓库为准。
+
+## v0.4.0 新内容
+
+详见 [docs/RELEASE-NOTES-0.4.0.md](docs/RELEASE-NOTES-0.4.0.md)：
+
+- **`<%! ... %>` 声明块**：块内 Java 代码纳入分析，`new Date()`、方法调用、类型等可悬停 / 跳转。
+- **classpath 字节码类（无源码）**：索引 `WEB-INF/classes`、`WEB-INF/lib/*.jar` 与 JDK `jmods` / `rt.jar`（含泛型签名、继承/实现、隐式对象）；悬停显示签名，跳转打开 `Name.class` 只读签名视图，jar 旁有 `*-sources.jar` 时优先打开真实源码。
+- **通用 classpath 发现**：显式 `--classpath` / `JSPLSP_CLASSPATH` → Web 根 → 构建/IDE 元数据（`pom.xml` + Maven 本地仓库、Eclipse `.classpath`、IntelliJ `.iml` + `.idea/libraries`、Ant `build.xml`）→ 工作区 `*.jar` 兜底扫描（`--no-classpath-scan` 可关）→ JDK。
+- **Maven 本地仓库动态解析**：跟随 OpenIDEA 当前项目的 Maven 配置（`<project>/.openidea/settings.toml` 的 `[languages.java.maven]` → settings.xml `<localRepository>` → 全局设置 → `.mvn/maven.config` → `~/.m2`）。
+- 新参数：`--classpath`、`JSPLSP_CLASSPATH`、`--jdk-home`、`--no-classpath-scan`；JDK `src.zip` 自动探测；通配符导入的嵌套类（`Map.Entry`）解析。
+
 ## 快速开始
 
 本机验证环境（2026-12-12）：
@@ -237,7 +253,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install\uninstall.ps1 -RemoveSer
 openidea-jsp-lsp/
   README.md                 本文件
   docs/
-    RELEASE-NOTES-0.3.0.md  本版本发行说明
+    RELEASE-NOTES-0.4.0.md  本版本发行说明
+    RELEASE-NOTES-0.3.0.md  历史版本发行说明
     RELEASE-NOTES-0.2.0.md  历史版本发行说明
     DISTRIBUTION.md         分发方式与让别人使用的方案
   server.js                 LSP 入口（stdio）

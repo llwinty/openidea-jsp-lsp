@@ -89,7 +89,7 @@ bash ./install/install.sh
 
 ```bash
 cd openidea-jsp-lsp
-npm pack                 # 生成 openidea-jsp-lsp-0.3.0.tgz
+npm pack                 # 生成 openidea-jsp-lsp-0.4.0.tgz
 npm publish              # 需要 npm 账号；当前包名未被占用
 ```
 
@@ -115,8 +115,8 @@ openidea-jsp-lsp --version
 
 适用：不想用 npm、也不想跑脚本的用户。
 
-1. 在 GitHub Release 上传：
-   - `openidea-jsp-lsp-0.3.0.zip`（`server.js`、`lib/`、`package.json`、`README`）
+1. 在本仓库 [llwinty/openidea-jsp-lsp](https://github.com/llwinty/openidea-jsp-lsp) 的 GitHub Release 上传：
+   - `openidea-jsp-lsp-0.4.0.zip`（`server.js`、`lib/`、`package.json`、`README`）
    - `SHA256SUMS`
 2. 用户解压到任意目录。
 3. 按方案 A 在 OpenIDEA 里 Add Language Server，command 指 `node`，arguments 指解压目录的 `server.js --stdio`。
@@ -168,6 +168,8 @@ install-hint = "npm i -g openidea-jsp-lsp"
 3. 把 server 发布到 npm/GitHub Release，保证 `command` 可被解析。
 
 这条路体验最好（用户无需手动 Add Language Server），但依赖 OpenIDEA 维护者合并；需要先与上游沟通分发/签名/自动安装策略。
+
+> 现状（v0.4.0）：OpenIDEA 内置 `languages/jsp.toml` 的 `install-hint` 目前仍指向已停滞的上游仓库 `Johnny5826/openidea-jsp-lsp`。维护中的本仓库 `llwinty/openidea-jsp-lsp` 已向 `l0ng-ai/openidea` 提交 issue，建议把推荐安装路径改为本仓库，并可选把 `openidea-jsp-lsp` 加入 `crates/ide-tools/src/registry.rs` 的 tools 注册表以支持 IDE 内一键安装。
 
 ---
 

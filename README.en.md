@@ -2,6 +2,22 @@
 
 A local, dependency-free Node.js language server for `.jsp`, `.jspf`, `.tag` and `.tagx` files in [OpenIDEA](https://openidea.sh). It adds Java/EL navigation and JavaScript navigation inside JSP `<script>` blocks.
 
+## Maintenance status
+
+- **Thanks to upstream**: this project started as [Johnny5826/openidea-jsp-lsp](https://github.com/Johnny5826/openidea-jsp-lsp) by Johnny5826. Thanks for the original implementation and design.
+- **Upstream stalled**: the upstream repository has had no new commits since v0.3.0 (December 2026), and the community [PR #1](https://github.com/Johnny5826/openidea-jsp-lsp/pull/1) (classpath bytecode indexing, `<%! %>` declaration blocks, generic classpath / Maven repository discovery) has had no response.
+- **Independently maintained**: since v0.4.0 this repository, [llwinty/openidea-jsp-lsp](https://github.com/llwinty/openidea-jsp-lsp), is maintained as an independent project and no longer follows upstream (the GitHub fork badge only records where it came from). Install instructions, [releases](https://github.com/llwinty/openidea-jsp-lsp/releases) and issues live here.
+
+## What's new in v0.4.0
+
+See [docs/RELEASE-NOTES-0.4.0.md](docs/RELEASE-NOTES-0.4.0.md):
+
+- **`<%! ... %>` declaration blocks**: Java code inside declarations is analyzed — `new Date()`, method calls and types get hover and go-to-definition.
+- **Classpath bytecode without sources**: indexes `.class` files from `WEB-INF/classes`, `WEB-INF/lib/*.jar` and the JDK's `jmods` / `rt.jar` (generic signatures, supertypes, implicit objects). Hover shows the signature; definition opens a read-only `Name.class` signature view, or the real source when a `*-sources.jar` sits next to the jar.
+- **Generic classpath discovery**: explicit `--classpath` / `JSPLSP_CLASSPATH` → web root → build / IDE metadata (`pom.xml` + Maven local repository, Eclipse `.classpath`, IntelliJ `.iml` + `.idea/libraries`, Ant `build.xml`) → bounded workspace `*.jar` scan (`--no-classpath-scan` disables it) → JDK.
+- **Maven local repository resolved dynamically**: follows OpenIDEA's project Maven settings (`<project>/.openidea/settings.toml` `[languages.java.maven]` → settings.xml `<localRepository>` → global settings → `.mvn/maven.config` → `~/.m2`).
+- New options: `--classpath`, `JSPLSP_CLASSPATH`, `--jdk-home`, `--no-classpath-scan`; JDK `src.zip` auto-detection; nested classes through wildcard imports (`Map.Entry`).
+
 ## Features
 
 - Hover and Go to Definition for Java symbols used in `<% ... %>`, `<%= ... %>`, `<%! ... %>`, `${...}` and `#{...}`.
