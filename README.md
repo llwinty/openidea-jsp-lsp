@@ -182,8 +182,8 @@ Maven 本地仓库按以下顺序动态解析，**跟随 OpenIDEA 当前项目�
 1. `--maven-repo` / `initializationOptions.mavenRepo`
 2. 项目 `<root>/.openidea/settings.toml` 的 `[languages.java.maven]`：`localRepository`，或 `userSettings` 指向的 settings.xml 里的 `<localRepository>`，或 `home/conf/settings.xml`
 3. 项目 `<root>/.mvn/maven.config` 的 `-Dmaven.repo.local=` 或 `-s <settings.xml>`（读其 `<localRepository>`）
-4. 环境变量 `MAVEN_REPO` / `M2_REPO`
-5. 全局 OpenIDEA 设置的同名配置：服务端 `~/.openidea/config/settings.toml`（或 `$OPENIDEA_SERVER_HOME/config/settings.toml`），桌面端 `~/.config/ai.l0ng.openidea/settings.toml` / `%APPDATA%\ai.l0ng.openidea\settings.toml`，或 `$OPENIDEA_CONFIG_DIR/settings.toml`
+4. 全局 OpenIDEA 设置的同名配置：服务端 `~/.openidea/config/settings.toml`（或 `$OPENIDEA_SERVER_HOME/config/settings.toml`），桌面端 `~/.config/ai.l0ng.openidea/settings.toml` / `%APPDATA%\ai.l0ng.openidea\settings.toml`，或 `$OPENIDEA_CONFIG_DIR/settings.toml`
+5. 环境变量 `MAVEN_REPO` / `M2_REPO`
 6. `~/.m2/settings.xml` 的 `<localRepository>`
 7. 默认 `~/.m2/repository`
 
