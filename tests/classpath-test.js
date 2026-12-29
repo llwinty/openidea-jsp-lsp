@@ -121,6 +121,20 @@ function tmpDir(prefix) {
   assert.strictEqual(resolved.repo, path.resolve(m2));
   assert.strictEqual(resolved.source, 'openidea');
 
+  // project OpenIDEA Maven settings win over ambient MAVEN_REPO / M2_REPO env vars
+  const envDir = tmpDir('jsplsp-env-');
+  const prevMavenRepo = process.env.MAVEN_REPO;
+  process.env.MAVEN_REPO = envDir;
+  try {
+    resolved = resolveMavenRepo({ roots: [proj] });
+    assert.strictEqual(resolved.repo, path.resolve(m2));
+    assert.strictEqual(resolved.source, 'openidea');
+  } finally {
+    if (prevMavenRepo === undefined) delete process.env.MAVEN_REPO;
+    else process.env.MAVEN_REPO = prevMavenRepo;
+    fs.rmSync(envDir, { recursive: true, force: true });
+  }
+
   // explicit option wins over the project settings
   const other = tmpDir('jsplsp-other-');
   resolved = resolveMavenRepo({ roots: [proj], explicit: other });
