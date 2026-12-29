@@ -12,7 +12,11 @@
 - **上游停滞**：上游自 v0.3.0（2026-12）之后没有新提交；社区提交的 [PR #1](https://github.com/Johnny5826/openidea-jsp-lsp/pull/1)（classpath 字节码索引、`<%! %>` 声明块修复、通用 classpath / Maven 仓库发现等）长期未获回复。
 - **独立维护**：自 v0.4.0 起，本仓库 [llwinty/openidea-jsp-lsp](https://github.com/llwinty/openidea-jsp-lsp) 作为独立项目继续维护，不再跟随上游（GitHub 上的 fork 标记仅表示来源）。安装、[Release](https://github.com/llwinty/openidea-jsp-lsp/releases)、Issue 均以本仓库为准。
 
-## v0.4.0 新内容
+## 最近版本变更（v0.4.1 / v0.4.0）
+
+- **v0.4.1**：修正 Maven 本地仓库解析优先级——OpenIDEA 项目/全局 Maven 配置优先于外部环境变量 `MAVEN_REPO`/`M2_REPO`，未配置时走 OpenIDEA 默认（`~/.m2`）；详见 [docs/RELEASE-NOTES-0.4.1.md](docs/RELEASE-NOTES-0.4.1.md)。
+
+### v0.4.0 新内容
 
 详见 [docs/RELEASE-NOTES-0.4.0.md](docs/RELEASE-NOTES-0.4.0.md)：
 
@@ -254,7 +258,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install\uninstall.ps1 -RemoveSer
 openidea-jsp-lsp/
   README.md                 本文件
   docs/
-    RELEASE-NOTES-0.4.0.md  本版本发行说明
+    RELEASE-NOTES-0.4.1.md  本版本发行说明
+    RELEASE-NOTES-0.4.0.md  历史版本发行说明
     RELEASE-NOTES-0.3.0.md  历史版本发行说明
     RELEASE-NOTES-0.2.0.md  历史版本发行说明
     DISTRIBUTION.md         分发方式与让别人使用的方案

@@ -9,7 +9,7 @@ const { Workspace } = require('./lib/workspace');
 const { uriToPath, pathToUri } = require('./lib/text');
 const features = require('./lib/features');
 
-const VERSION = '0.4.0';
+const VERSION = '0.4.1';
 
 function parseArgs(argv) {
   const opts = { stdio: true };

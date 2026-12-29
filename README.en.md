@@ -8,7 +8,11 @@ A local, dependency-free Node.js language server for `.jsp`, `.jspf`, `.tag` and
 - **Upstream stalled**: the upstream repository has had no new commits since v0.3.0 (December 2026), and the community [PR #1](https://github.com/Johnny5826/openidea-jsp-lsp/pull/1) (classpath bytecode indexing, `<%! %>` declaration blocks, generic classpath / Maven repository discovery) has had no response.
 - **Independently maintained**: since v0.4.0 this repository, [llwinty/openidea-jsp-lsp](https://github.com/llwinty/openidea-jsp-lsp), is maintained as an independent project and no longer follows upstream (the GitHub fork badge only records where it came from). Install instructions, [releases](https://github.com/llwinty/openidea-jsp-lsp/releases) and issues live here.
 
-## What's new in v0.4.0
+## What's new (v0.4.1 / v0.4.0)
+
+- **v0.4.1**: Maven local repository resolution order fixed — OpenIDEA's project and global Maven settings take precedence over `MAVEN_REPO` / `M2_REPO` environment variables, and OpenIDEA's default (`~/.m2`) is used when nothing is configured. See [docs/RELEASE-NOTES-0.4.1.md](docs/RELEASE-NOTES-0.4.1.md).
+
+### v0.4.0
 
 See [docs/RELEASE-NOTES-0.4.0.md](docs/RELEASE-NOTES-0.4.0.md):
 
