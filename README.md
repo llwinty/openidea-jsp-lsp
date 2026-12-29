@@ -172,19 +172,20 @@ classpath 自动发现见上文“功能”，无需配置即可覆盖 exploded 
 | 选项 / 环境变量 | 说明 |
 | --- | --- |
 | `--classpath <dirs>` / `JSPLSP_CLASSPATH` | 额外 classpath：jar 或 class 目录，用系统路径分隔符分隔（Linux/macOS `:`，Windows `;`） |
-| `--maven-repo <dir>` / `MAVEN_REPO` / `M2_REPO` | 强制指定 Maven 本地仓库 |
+| `--maven-repo <dir>` / `MAVEN_REPO` / `M2_REPO` | 指定 Maven 本地仓库（`--maven-repo` 优先级最高） |
 | `--jdk-home <dir>` | 指定 JDK 目录（读取 `jmods/` 或 `jre/lib/rt.jar`） |
 | `--jdk-src <zip>` / `JDK_SRC` | 指定 JDK `src.zip`（优先于字节码签名） |
 | `--no-classpath-scan` | 关闭工作区 `*.jar` 兜底扫描（`initializationOptions.scanWorkspace: false` 等效） |
 
 Maven 本地仓库按以下顺序动态解析，**跟随 OpenIDEA 当前项目的 Maven 配置**：
 
-1. `--maven-repo` / `MAVEN_REPO` / `M2_REPO` / `initializationOptions.mavenRepo`
+1. `--maven-repo` / `initializationOptions.mavenRepo`
 2. 项目 `<root>/.openidea/settings.toml` 的 `[languages.java.maven]`：`localRepository`，或 `userSettings` 指向的 settings.xml 里的 `<localRepository>`，或 `home/conf/settings.xml`
 3. 项目 `<root>/.mvn/maven.config` 的 `-Dmaven.repo.local=` 或 `-s <settings.xml>`（读其 `<localRepository>`）
-4. 全局 OpenIDEA 设置的同名配置：服务端 `~/.openidea/config/settings.toml`（或 `$OPENIDEA_SERVER_HOME/config/settings.toml`），桌面端 `~/.config/ai.l0ng.openidea/settings.toml` / `%APPDATA%\ai.l0ng.openidea\settings.toml`，或 `$OPENIDEA_CONFIG_DIR/settings.toml`
-5. `~/.m2/settings.xml` 的 `<localRepository>`
-6. 默认 `~/.m2/repository`
+4. 环境变量 `MAVEN_REPO` / `M2_REPO`
+5. 全局 OpenIDEA 设置的同名配置：服务端 `~/.openidea/config/settings.toml`（或 `$OPENIDEA_SERVER_HOME/config/settings.toml`），桌面端 `~/.config/ai.l0ng.openidea/settings.toml` / `%APPDATA%\ai.l0ng.openidea\settings.toml`，或 `$OPENIDEA_CONFIG_DIR/settings.toml`
+6. `~/.m2/settings.xml` 的 `<localRepository>`
+7. 默认 `~/.m2/repository`
 
 `pom.xml` 的直接依赖和传递依赖（深度 ≤ 2，从依赖的 `.pom` 读取）都会从该仓库索引；Gradle 依赖暂不自动解析，可用 `--classpath` 指定。
 
